@@ -1,0 +1,26 @@
+{
+  "third_party_snapshot": "https://github.com/sanyamjain15/Breakfast-At-The-Frat/tree/c9277636425ee791700ddbd3c219d69f174bdd48/dunnhumby_Breakfast-at-the-Frat",
+  "course_keys_unique": true,
+  "workbook_same_sku_keys_unique": true,
+  "numerical_comparison_absolute_tolerance": "1e-8",
+  "same_skus_in_workbook": 12,
+  "same_sku_rows_in_workbook": 111270,
+  "same_sku_complete_required_fields": 111176,
+  "same_sku_rows_nonpositive_units": 0,
+  "course_rows": 9996,
+  "matched_keys": 9996,
+  "mismatches_by_field": {
+    "UNITS": 0,
+    "PRICE": 0,
+    "BASE_PRICE": 0,
+    "DISPLAY": 0,
+    "FEATURE": 0,
+    "TPR_ONLY": 0,
+    "MANUFACTURER": 0
+  },
+  "matched_price_equals_spend_div_units": 9996,
+  "additional_positive_rows_same_skus": 101274,
+  "archive_test_rows": 16763,
+  "archive_test_unknown_stores": 0,
+  "archive_test_unknown_items": 0
+}

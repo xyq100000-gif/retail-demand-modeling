@@ -1,0 +1,57 @@
+{
+  "mode": "public",
+  "python": "3.14.3",
+  "packages": {
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.6.0",
+    "joblib": "1.5.3"
+  },
+  "input_sha256": {
+    "public": "16ca6a91fa32c51b109488d604171e086b9387fa75dc675435e47a6657bd1082"
+  },
+  "source_sha256": {
+    "docs/archive_plan.md": "4345b2ea3697f49e2f0b96b99de29b3a6a1694572e982f750e28164a1d931057",
+    "docs/capacity_plan.md": "1fc35c9380d0537d53154aab042d374687c463f29db74cb2777c4fc1545d4ebb",
+    "docs/depth_plan.md": "d53846cac3b280951934aefd6bb3ef79884d4fc8b883c8b3d853f8ced454f109",
+    "docs/group_plan.md": "7c91f9a09b093e6e2225e4edb489beb471306b56e4037a95d1917cba31f1ebcb",
+    "docs/peer_lock.json": "199432a5b581c43d428d43aa690b834567778a8e6ec66825edd309cc9f6d92f9",
+    "docs/protocol.md": "c2b68c64be09dfdca9fecde323c3632104be0f81256bacb31081cd94e41bda31",
+    "docs/public_lock.json": "8f307de0247033a6c6c74b8166d4f3922d63ae9ac191a0c901af09a9108c1d5e",
+    "docs/sample_lock.json": "b443bb0a0e460eb33adfdde055ff7872599cdeac8bd0068b76f4e443e42dc867",
+    "retail_lab/__init__.py": "fab185d33bdcf0df33b71e096e543ef1262b0ca86160e2b6d13e059941cc9aed",
+    "retail_lab/__main__.py": "10d64e6e3a4ad14e872b190c8427f09a9131c04a547245e0dff93199bb28891a",
+    "retail_lab/capacity.py": "cee4bd5da9c002e756ec43a42ecd122e279e89659eb5f2e2a7c4a1bb114f19e7",
+    "retail_lab/data.py": "7d4d84b49b5a217517589b8f4099033808f546354f40e12227dd8dce458066e8",
+    "retail_lab/evaluation.py": "e2e4052842161e926890495b378e27f8e0d1a3a3127f616874fde791f5284e79",
+    "retail_lab/history_depth.py": "e5f21a5d91b238ea93ccac09befaa49afbab001587afbab9a495e33378267ff4",
+    "retail_lab/models.py": "9c2c35b4e72a07f9e319a20b4ba702946b3380948fb2dbe9a39db1fd2570a4b4",
+    "retail_lab/orders.py": "e360041dbebf8f3a54ab114d01b0557c4f727b9d8ea0dbfff23f5514a1ccb20b",
+    "retail_lab/peer.py": "c12a065d09e36785d08ac11b04f7e65be5023e996b9dd191100ca135590f2502",
+    "retail_lab/provenance.py": "e04a0bc4430447f2f964c1b88bc406f71bf18a9491f04b4ad45efec6c5745bee",
+    "retail_lab/secondary.py": "8cf6ed7d0ed3fcdb50886b93041a7ffe6fbad8ecca899cbf1765745b84a9fbec",
+    "sql/evaluation.sql": "04c4de812fa88582ee6f8c5c1289f15125c5c095f03248b574c2bc75738663ad",
+    "sql/panel_audit.sql": "e31a6a63c04a01a2f77cbdc9b02580ae68968519a7bfab98c04ada3d9679cc18",
+    "sql/weekly_features.sql": "1585aed1b281b5333c714c3caf3480e134abed6e3b9caf450eae068190fe0757"
+  },
+  "output_sha256": {
+    "bands.csv": "a07a0070c32301d5d6c0dac37746134324724333d1a667e05a4165f0e78673f7",
+    "capacity.csv": "453676672739fae00e65398023a6ad83cf4bb8ec89cdb6739c402143cc8519ee",
+    "capacity_band_weeks.csv": "5088df9f0687848d63cb059ebba0b297f69838a415e48f4992af7a314ab36552",
+    "capacity_bands.csv": "02ab07ecc470fe51227554e286b71c023e1e3d556ada862f338d5763f5a215df",
+    "capacity_example.csv": "94718eb03cbe375d2897424b07ff4aa522796185d315ce13231d088ed1234d7d",
+    "capacity_group_example.csv": "f6e17d5159683fd8881dc33d41da3f46f3c0bcc1a29568fe21baa9c8d1fcc0cd",
+    "capacity_weeks.csv": "32f87015bc162b06135d49006faefa319f30de17b56cbbf0d04347be6a94a587",
+    "development.csv": "cd3a6cdbcfd1dfa42733c87350370a6bd780298eab0e12f28bdf92b99ea428be",
+    "fixed_action.csv": "5d542687e7a88c07e665ceb612be134c9f90324c39f4c74b4e8e8a9e024fcb5a",
+    "next_period.csv": "c6dd178ed3cd6825024b1a98078734f23682b59b525f4e0d309a3cc7f17eb9e9",
+    "panel.json": "0ce02fbc6353ef88773b57f8b2973240cfb96c30e9a0b50d3961c2928bac256f",
+    "stability.csv": "f318c6b18b1779f40fcdb80408c8c00c8c7bc15262e9f1bc3de77f71456c08de",
+    "summary.csv": "31bef64195210624d9deeaf5438fffdf40d5f847f9d8a0ee18f1a847058229e2",
+    "tie_checks.csv": "df2cf979674690d353438835eb50e05c62570476573c7df54f3f20fdf2f94d3e",
+    "weekly.csv": "9491c6ff86b36c95713d2ad4b7df14c3b4d7b3a1a59be01c3a5aa187a5e73f8b",
+    "win_counts.json": "8061a39e02b84733adcfb2f6cf8e93598519ec86bc189055b54b9ba096e21c3d"
+  }
+}

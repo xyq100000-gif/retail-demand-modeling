@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Retail Demand Lab · Forecasts and allocation</title>
+<style>
+:root{--ink:#112d35;--muted:#50666c;--pale:#edf4f1;--paper:#f5f6f2;--teal:#007565;--green:#06483e;--dark:#0a343a;--lime:#bcf2cc;--warm:#b75023;--copper:#cd6634;--rule:#dce4df;--mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.54 "Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;border:1px solid #cbd7d1;background:white;border-radius:7px;padding:9px 13px;line-height:1.3}button,select{cursor:pointer}
+button{font-size:14px;font-weight:600}button:hover,select:hover{background:#edf6f1;border-color:#8ab6a8}
+button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #e89042;outline-offset:3px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+.frame{width:min(1200px,93%);margin-inline:auto}
+header{background:white;border-bottom:1px solid var(--rule)}header .frame{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+#brand{display:flex;align-items:center;font-weight:700;gap:10px;font-size:19px;letter-spacing:-.7px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#brand svg{width:36px;height:36px}
+nav{align-self:stretch;display:flex;align-items:stretch;gap:clamp(12px,2.25vw,34px);white-space:nowrap}
+nav a{display:flex;align-items:center;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;border-bottom:3px solid transparent;padding:4px 1px 1px}
+nav a[aria-current]{border-color:var(--teal);color:var(--teal)}nav a:hover{color:var(--teal)}
+#lang{background:#fff;padding:7px 12px;border-radius:20px;font-size:13px;min-width:77px}
+main{padding-top:35px}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.22;font-weight:650;text-wrap:balance}
+h1{font-size:clamp(30px,3.3vw,46px);letter-spacing:-1.9px;margin:8px 0 10px}
+h2{font-size:23px;letter-spacing:-.65px}h3{font-size:18px;letter-spacing:-.32px}h4{font-size:15px}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0;line-height:1.38}
+:lang(zh) p{line-height:1.77}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--teal);font:bold 12px/1.5 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:2px;background:currentColor}
+.intro{margin-bottom:24px}.intro p{color:var(--muted);font-size:16px;max-width:980px}
+.flex,.toolbar,.sectionhead,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sectionhead{margin:32px 0 14px}.sectionhead span,.muted,.sub{color:var(--muted)}.sub{margin-top:6px;font-size:14px}.small,small{font-size:13px}
+.toolbar{margin:0 0 17px;padding:0;gap:12px}.toolbar label,.toolbar .label{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-weight:600;flex-wrap:wrap}.toolbar select,.toolbar input{color:var(--ink);font-weight:500}
+.switch{background:#e5ebe6;display:inline-flex;gap:3px;border-radius:9px;padding:4px;max-width:100%;flex-wrap:wrap}
+.switch button{border:1px solid transparent;background:none;border-radius:6px;color:#405b5c;padding:7px 15px;font-size:14px;white-space:nowrap}
+.switch button:hover{background:#f6fbf6}.switch button[aria-pressed=true],.solid{color:#fff;background:var(--teal);border-color:var(--teal)}button.solid:hover{color:#fff;background:#005e52}
+.cols,.hero,.trio,.tiles{display:grid;gap:17px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-template-columns:minmax(280px,1fr) minmax(0,2.14fr)}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--rule);border-radius:15px;padding:23px 25px;min-width:0}
+.card h3+p,.card h2+p{margin-top:8px}.feature{background:var(--dark);color:white;border-color:var(--dark);display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:26px}
+.feature .small,.feature p{color:#c9deda}.feature .small{letter-spacing:.3px;font-weight:600}
+.big{font-size:clamp(48px,5.4vw,78px);letter-spacing:-3.1px;font-weight:600;color:var(--lime);line-height:1.08;margin:5px 0 10px}
+.feature .row{padding:9px 0;color:#d3e8e3;font-size:14px;border-top:1px solid #3c5c5e;gap:4px}.feature .row b{color:white;font:600 18px "Segoe UI",sans-serif}
+.feature p{font-size:14px}.feature .caption{font-size:17px;font-weight:500;line-height:1.35;color:white}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:17px;flex-wrap:wrap;margin:6px 0 2px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;width:18px;border-top:3px solid var(--teal)}.legend i.diff{border-color:var(--copper);border-style:dashed dashed none}.plot{min-width:0;position:relative}
+.plot svg{display:block;width:100%;height:235px;touch-action:pan-y;margin:6px auto}.readout{font-size:13px;color:var(--muted);padding:8px 12px;background:#f3f6f3;border-radius:7px;display:flex;flex-wrap:wrap;gap:5px 17px}.readout b{color:var(--ink)}.readout strong{margin-left:auto}
+.step{font-family:var(--mono);font-size:12px;color:var(--teal);background:var(--pale);border-radius:5px;font-weight:bold;padding:5px 9px;letter-spacing:.25px}
+.stat{font-size:31px;line-height:1.2;letter-spacing:-1px;font-weight:600;margin:7px 0 5px}
+.metric{display:flex;flex-direction:column;justify-content:space-between}.metric .muted{font-size:14px;font-weight:500}.metric p{font-size:14px;color:var(--muted)}
+.teal,.good{color:var(--teal)}.bad{color:var(--warm)}.notice{border-radius:11px;background:#e6f0ec;border:1px solid #d0e4db;color:#234e48;padding:16px 21px;margin:16px 0;font-size:14px}
+.notice.warn{background:#fff3e5;color:#75421e;border-color:#ecd9bb}.notice b{color:inherit}.notice p+p{margin-top:7px}
+.scroller{overflow-x:auto;width:100%;margin:13px 0 1px}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;text-align:right}
+th,td{padding:10px 11px;border-bottom:1px solid #e8eeea}th{font-size:12px;color:#50656a;font-weight:600;background:#f5f7f4;text-transform:uppercase;letter-spacing:.38px}
+td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f6f9f6}tr.key td{color:#005749;background:#e7f4ee;font-weight:600}
+td b{font-weight:650}.mini{padding:16px 20px}.mini .stat{font-size:29px}.mini small{color:var(--muted)}
+.bars{margin:21px 0 8px}.bl{margin:14px 0}.bl .row{gap:6px;font-size:14px}.track{border-radius:5px;height:8px;background:#eef2ef;margin-top:7px;overflow:hidden}
+.track i{height:100%;display:block;background:#9aafa9;border-radius:5px}.track i.main{background:var(--teal)}.track i.alt{background:#d18b50}
+details{margin:14px 0 0;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px}
+details p{margin-top:9px;color:var(--muted);font-size:14px}.space{margin-top:17px}
+.code,code{font-family:var(--mono);font-size:13px}.code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:var(--lime);padding:16px;border-radius:9px;margin-top:13px}
+footer{border-top:1px solid var(--rule);margin:35px 0 0;padding:20px 0 32px;color:var(--muted);font-size:13px}
+footer p{max-width:990px}footer a{white-space:nowrap}ul,ol{margin:8px 0;padding-left:21px}li{margin:6px 0}
+#capInput{width:96px;font-variant-numeric:tabular-nums}#capacityRange{width:100%;padding:0;accent-color:var(--teal);margin:16px 0 4px;cursor:pointer}
+#search{max-width:195px}#items th,#items td{padding:8px 11px}#items th:first-child{min-width:74px}
+.barspark{vertical-align:middle}.paginator{font-size:14px;color:var(--muted);margin-top:15px}.paginator button{padding:6px 12px}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;color:var(--teal);font-weight:600;text-decoration:none}.linkbtn:hover{text-decoration:underline}
+.word{max-width:69ch}.typed{font-family:var(--mono)}
+@media(max-width:1000px){.frame{width:94%}header .frame{gap:12px}nav{gap:13px}nav a{font-size:13px}.hero{grid-template-columns:minmax(230px,1fr) minmax(0,1.9fr)}.card{padding:19px 18px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.switch button{padding:7px 11px}}
+@media(max-width:840px){header .frame{flex-wrap:wrap;gap:3px;padding-top:13px}nav{order:3;width:100%;height:46px;overflow:auto;gap:21px}nav a{font-size:14px}main{padding-top:24px}.hero{grid-template-columns:1fr}.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:19px}.big{font-size:52px}.cols{grid-template-columns:1fr}.trio{gap:10px}.stat{font-size:27px}.toolbar label{gap:7px}.intro p{font-size:15px}}
+@media(max-width:590px){body{font-size:14px}.frame{width:92%}.intro{margin-bottom:18px}.toolbar{align-items:flex-start}.toolbar label,.toolbar .label{width:100%;gap:7px;justify-content:space-between}.switch button{font-size:13px;padding:7px 10px}.feature{display:flex;align-items:stretch;gap:14px}.feature .caption{font-size:16px}.card{border-radius:12px;padding:16px}.big{font-size:53px}.feature .row{padding:6px 0}.feature .row b{font-size:16px}.hero,.trio,.cols,.tiles{gap:12px}.trio{grid-template-columns:1fr}.tiles .card{padding:13px}.tiles .stat{font-size:23px}.sectionhead{margin-top:22px;gap:5px}.plot svg{height:206px}.legend{font-size:12px;gap:6px 12px}.readout{gap:4px 9px;font-size:12px}.readout strong{margin-left:0}h1{letter-spacing:-1px}h2{font-size:21px}h3{font-size:17px}th,td{padding:8px}.notice{padding:13px 15px}.metric .stat{margin:3px 0}.small,small{font-size:12px}.eyebrow{font-size:11px}.toolbar .switch{gap:2px}.toolbar select{font-size:13px}.toolbar input{max-width:100%}nav{gap:19px}.toolbar .label .switch{width:auto}#search{width:100%;max-width:none}}
+@media print{header,footer,button,.toolbar input,.toolbar select{display:none}body{background:#fff;print-color-adjust:exact}main{padding-top:0}.card,.notice,.trio{break-inside:avoid}.frame{width:100%}.scroller{overflow:visible}table{white-space:normal;font-size:11px}}
+.shortname{display:none}
+@media(max-width:590px){
+ nav{justify-content:space-between;overflow:visible;gap:4px}
+ nav a{font-size:13px;padding-left:0;padding-right:0}
+ nav .longname{display:none}nav .shortname{display:inline}
+ .scroller{scrollbar-width:thin}.scroller:has(table){-webkit-overflow-scrolling:touch}
+ :lang(zh) h1{font-size:clamp(24px,6.8vw,31px)}
+ .intro p{line-height:1.56}
+}
+@media(max-width:360px){nav a{font-size:12px}.toolbar .switch button{padding:7px 8px}.stat{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="frame">
+<a id="brand" href="#en/backtest"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0a4940"/><path d="M7 25V17H12V25ZM15.5 25V13H20.5V25ZM24 25V9H29V25Z" fill="#bff1cd"/><path d="M7 28H29" stroke="#65bd98" stroke-width="1.5"/></svg>Retail Demand Lab</a>
+<nav id="nav" aria-label="Sections"></nav><button id="lang" type="button">中文</button></div></header>
+<main id="main" class="frame"></main>
+<div class="frame"><footer id="foot"></footer></div>
+<noscript>JavaScript is required to view the interactive results. Open reports/Case_Study.pdf for the printed version.</noscript>
+<script>
+"use strict";
+const D=/*PAYLOAD*/;
+
+
+const $=q=>document.querySelector(q);
+const S={lang:'__LANG__',tab:'backtest',ratio:3,ref:'emp12',ceiling:100,scenario:'poisson',stage:'later',limit:D.limit,page:0,search:'',sort:'allocated',which:'allocated'};
+const pages={backtest:['Backtest','订货回测'],capacity:['Capacity','仓位分配'],plan:['W52 planner','下周模拟'],stores:['Store study','门店研究'],evidence:['Methods','方法与来源']};
+const shortPages={backtest:['Results','回测'],capacity:['Limits','仓位'],plan:['W52','下周'],stores:['Stores','门店'],evidence:['Methods','方法']};
+const zhNames={mean4:'4 周均值',emp4:'4 周经验分位数',emp12:'12 周经验分位数',emp24:'24 周经验分位数',pois4:'4 周泊松',pois12:'12 周泊松',gamma12:'伽马–泊松',scaled:'整体水平校正',mix:'短期均值与水平校正',residual:'合并标准化残差',boost:'泊松提升树',boost_cal:'提升树与残差校准',boost_blend:'提升树与水平校正',level_cal:'整体水平与残差校准',recent_cal:'短期均值与残差校准'};
+const L=(en,zh)=>S.lang==='zh'?zh:en;
+const fmt=(v,d=0)=>Number(v).toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+const pct=(n,d=2)=>fmt(n*100,d)+'%';
+const signed=(n,d=0)=>(n>0?'+':'')+fmt(n,d);
+const moneyless=(n)=>n<0?'good':n>0?'bad':'';
+const change=(x,d=0)=>`<b class="${moneyless(x)}">${signed(x,d)}</b>`;
+const sum=(a,k)=>a.reduce((n,r)=>n+(k?r[k]:r),0);
+const nameOf=k=>L(D.names[k],zhNames[k]);
+const bandName=b=>({low:L("Low","低量"),middle:L("Mid","中量"),high:L("High","高量")})[b];
+const groups=['low','middle','high'];
+const rule=k=>({proportional:L("Pro rata","等比例"),poisson:L("Shared pool","跨组分配"),within_band:L("Fixed band totals","组内分配"),empirical:L("Empirical","经验分布")})[k];
+const link=(tab,txt)=>`<a class="linkbtn" href="#${S.lang}/${tab}">${txt} <span aria-hidden="true">→</span></a>`;
+const intro=(flag,title,p)=>`<div class="intro"><div class="eyebrow">${flag}</div><h1>${title}</h1><p>${p}</p></div>`;
+const section=(title,note="")=>`<div class="sectionhead"><h2>${title}</h2><span class="small">${note}</span></div>`;
+const metric=(label,v,detail,c='')=>`<div class="card metric"><span class="muted">${label}</span><div class="stat ${c}">${v}</div><p>${detail}</p></div>`;
+const tile=(label,v,detail="")=>`<div class="card mini"><small>${label}</small><div class="stat">${v}</div><small>${detail}</small></div>`;
+const switcher=(key,values,label,format=x=>x)=>`<div class="switch" role="group" aria-label="${label}">${values.map(v=>`<button type="button" data-key="${key}" data-val="${v}" aria-pressed="${v===S[key]}">${format(v)}</button>`).join('')}</div>`;
+const weight=()=>{let t=L("Shortfall / excess cost","少备与多备的单位损失比");return `<div class="label">${t}${switcher("ratio",D.ratios,t,x=>x+"∶1")}</div>`};
+const table=(head,rows,key=-1,id='')=>`<div class="scroller"><table ${id?'id="'+id+'"':''}><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((cols,i)=>`<tr class="${i===key?'key':''}">${cols.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const note=(txt,warning=false)=>`<div class="notice ${warning?'warn':''}">${txt}</div>`;
+const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+const bars=(a,d=0)=>`<div class="bars">${a.map(([label,val,cl])=>`<div class="bl">${row(label,fmt(val,d))}<div class="track"><i class="${cl||''}" style="width:${100*val/Math.max(...a.map(el=>el[1]))}%"></i></div></div>`).join("")}</div>`;
+const details=(label,html,open=false)=>`<details ${open?'open':''}><summary>${label}</summary>${html}</details>`;
+const options=(keys,current,fn)=>keys.map(k=>`<option value="${k}" ${current===k?'selected':''}>${fn(k)}</option>`).join("");
+const download=(filename,header,rows)=>{
+ const values=[header,...rows].map(a=>a.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\ufeff"+values+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+let currentPlot=null;
+function chartCard(title,ours,ref,ownLabel,refLabel){
+ currentPlot={ours,ref,ownLabel,refLabel,at:11};
+ return `<div class="card"><div class="flex"><h3>${title}</h3><span class="step">W40 – W51</span></div>
+ <div class="legend"><span><i></i>${ownLabel}</span><span><i class="diff"></i>${refLabel}</span></div>
+ <div class="plot" id="plot"></div><div class="readout" id="readout" aria-live="polite"></div>
+ ${details(L("View all weeks","展开每周数值"),table([L("Week","周"),ownLabel,refLabel,L("Difference","差值")],ours.map((n,i)=>["W"+(40+i),fmt(n),fmt(ref[i]),change(n-ref[i])]))+`<p>${L('Weekly loss totals. Use the arrow keys on the chart to step through the weeks.','每周模拟损失总和。图表获得焦点后，可用左右键查看各周。')}</p>`)}</div>`;
+}
+function drawPlot(){
+ if(!currentPlot||!$('#plot'))return;
+ const st=currentPlot,{ours,ref,ownLabel,refLabel}=st,el=$("#plot");
+ const w=Math.max(250,el.clientWidth),h=w<491?206:235,l=47,r=17,tw=w-l-r;
+ const all=ours.concat(ref),top=Math.max(...all),bot=Math.min(...all),step=Math.ceil((top-bot)/400)*100||100;
+ const lo=Math.max(0,Math.floor((bot-1)/step)*step),hi=Math.ceil((top+1)/step)*step;
+ const x=i=>l+tw*i/11,y=v=>12+(h-42)*(hi-v)/(hi-lo);
+ const points=a=>a.map((n,i)=>x(i)+","+y(n)).join(" ");
+ let lines="";
+ for(let v=lo;v<=hi;v+=step){lines+=`<line stroke="#e0e8e5" x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-9}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ const trace=(a,col,dash)=>`<polyline points="${points(a)}" stroke="${col}" stroke-width="2.7" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" stroke-linecap="round" fill="none"/>${a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.6" stroke="white" stroke-width="1.5" fill="${col}"/>`).join('')}`;
+ el.innerHTML=`<svg role="slider" aria-label="${L('Weekly simulated loss, use arrows to select a week','每周模拟损失，方向键选择周次')}" aria-valuemin="40" aria-valuemax="51" tabindex="0" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="font:12px Segoe UI, sans-serif;fill:#586e73">
+ ${lines}${ours.map((v,i)=>w<480&&i%2===1&&i!==11?'':(w<480&&i===10?'':`<text text-anchor="middle" x="${x(i)}" y="${h-6}">W${i+40}</text>`)).join("")}
+ <line id="cursor" y1="10" y2="${h-27}" stroke="#92afa6" stroke-width="1" stroke-dasharray="3 3"/>${trace(ref,'#c46030',true)}${trace(ours,'#007565',false)}
+ <circle id="dot1" r="5" stroke="white" stroke-width="2" fill="#007565"/><circle id="dot2" r="5" stroke="white" stroke-width="2" fill="#c46030"/></svg>`;
+ const svg=el.firstElementChild;
+ function set(value){
+   const i=st.at=Math.max(0,Math.min(11,value));
+   $('#cursor').setAttribute("x1",x(i));$('#cursor').setAttribute("x2",x(i));
+   for(const [id,a] of [['#dot1',ours],['#dot2',ref]]){ $(id).setAttribute("cx",x(i));$(id).setAttribute("cy",y(a[i])) }
+   svg.setAttribute("aria-valuenow",String(i+40));
+   svg.setAttribute("aria-valuetext",`W${i+40}, ${ownLabel} ${ours[i]}, ${refLabel} ${ref[i]}`);
+   $('#readout').innerHTML=`<b>W${i+40}</b><span>${ownLabel} <b>${fmt(ours[i])}</b></span><span>${refLabel} <b>${fmt(ref[i])}</b></span><strong>Δ ${change(ours[i]-ref[i])}</strong>`;
+ }
+ set(st.at);svg.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();set(e.key==='Home'?0:e.key==='End'?11:st.at+(e.key==='ArrowLeft'?-1:1))}};
+ svg.onpointermove=svg.onpointerdown=e=>set(Math.round(11*((e.clientX-svg.getBoundingClientRect().left)-l)/tw));
+}
+addEventListener('resize',()=>{if(currentPlot)drawPlot()});
+function feature(saving,label,caption,lines,detail){
+ return `<div class="card feature"><div><div class="small">${label}</div><div class="big">${saving}</div><p class="caption">${caption}</p></div><div>${lines.map(z=>row(...z)).join("")}</div><p>${detail}</p></div>`;
+}
+
+
+function backtest(){
+ const k=S.ratio,ref=S.ref,policy='boost_blend',isBase=ref==='emp12';
+ const scores=D.summary.filter(x=>x.ratio===k).sort((a,b)=>a.loss-b.loss);
+ const ours=scores.find(x=>x.policy===policy),base=scores.find(x=>x.policy===ref);
+ const series=p=>D.weekly.filter(x=>x.ratio===k&&x.policy===p).sort((a,b)=>a.week-b.week).map(x=>x.loss);
+ const forecast=series(policy),ctrl=series(ref),rank=scores.indexOf(ours)+1,wins=forecast.filter((v,i)=>v<ctrl[i]).length;
+ const reference=isBase?L("12-week quantile","12 周经验分位数"):L("4-week mean","4 周均值");
+ const label=L('Selected policy','预选策略'),gap=ours.loss-base.loss;
+ const q=k/(1+k),inter=D.intervals.find(b=>b.block===2&&b.ratio===k);
+ const act=D.fixed.find(x=>x.ratio===k).primary_policy_loss;
+ const chosen=D.dev.find(x=>x.policy===policy);
+ let out=intro(L("Public benchmark   /   811 products   /   9,732 decisions","公开数据   /   811 种商品   /   9,732 次决策"),
+ L("How much should we stock?","少备与多备，怎样权衡？"),
+ L(`One week ahead, using recorded purchases. A unit short costs ${k}, a unit left over costs 1. Both are hypothetical loss units.${k===3?'':' The policy was originally chosen at 3∶1.'}`,`用实际购买量模拟每周备货。少备一件计 ${k} 分，多备一件计 1 分。损失分数越低越好，不代表实际节省的金额。${k===3?'':'原策略在 3∶1 情景下选定。'}`));
+ out+=`<div class="toolbar">${weight()}<label>${L("Compare with","比较基准")}<select id="ref">${options(['emp12','mean4'],ref,nameOf)}</select></label></div>
+ <div class="hero">${feature(pct(1-ours.loss/base.loss),L("SIMULATED LOSS REDUCTION","模拟总损失降幅"),
+ L(`${wins} of 12 weeks had lower loss`,`12 周中有 ${wins} 周总损失更低`),
+ [[reference,fmt(base.loss)],[label,fmt(ours.loss)],[L('Net change','损失变化'),signed(gap)]],
+ L(`Rank ${rank} of 15 on W40–W51. The choice was fixed after W39. No inventory carried forward.`,`在 W40–W51 的 15 种策略中排第 ${rank}。策略在 W39 后确定，各周库存不结转。`))}
+ ${chartCard(L("Weekly loss · lower is better","每周损失 · 越低越好"),forecast,ctrl,label,reference)}</div>`;
+ out+=section(L("What changed in the order?","订单到底变了多少？"),L("Across all 12 evaluation weeks","以下为评估期 12 周合计"));
+ out+=`<div class="trio">${metric(L("Units short","少备数量"),signed(ours.short-base.short),`${fmt(base.short)} → ${fmt(ours.short)}  ·  ${L("weight","权重")} × ${k}`,moneyless(ours.short-base.short))}
+ ${metric(L("Units left over","多备数量"),signed(ours.excess-base.excess),`${fmt(base.excess)} → ${fmt(ours.excess)}  ·  ${L("weight","权重")} × 1`,moneyless(ours.excess-base.excess))}
+ ${metric(L("Total planned units","计划备货总量"),fmt(ours.planned),L(`${signed(ours.planned-base.planned)} units vs baseline · ${fmt(ours.actual)} purchased`,`相对基准 ${signed(ours.planned-base.planned)} 件，实际购买 ${fmt(ours.actual)} 件`))}</div>`;
+ out+=note(`<div class="flex"><span><b>${L("Loss change","损失变化")}</b>　${k} × (${signed(ours.short-base.short)}) + (${signed(ours.excess-base.excess)}) = <b>${signed(gap)}</b></span>${link('capacity',L("Explore 3∶1 vs pro rata at equal capacity","转到 3∶1 同仓位实验，与等比例比较"))}</div>`);
+ out+=section(L("Where can the rule fail?","这个结论有哪些限制？"),L("Groups use only the preceding 12 weeks","分组只看此前 12 周"));
+ const bandRows=groups.map(g=>{
+  const get=p=>D.bands.find(x=>x.policy===p&&x.ratio===k&&x.band===g);
+  const a=get(policy),b=get(ref);
+  return [bandName(g),fmt(a.n),pct(a.coverage,1),fmt(a.loss),change(a.loss-b.loss)];
+ });
+ out+=`<div class="cols"><div class="card"><h3>${L("Coverage by purchase volume","分销量组看覆盖率")}</h3>
+ <p class="sub">${L(`An integer order covers the purchase when Y ≤ Q. The target quantile is ${pct(q,1)}.`,`备货量 Q 不低于购买量 Y 即计为覆盖。目标分位水平为 ${pct(q,1)}。`)}</p>
+ ${table(L(['Band','Rows','Y ≤ Q','Loss','Δ loss'],['分组','行数','覆盖率','损失','损失变化']),bandRows)}
+ <p class="sub">${L("Low &lt; 1, mid 1 to &lt; 10, high ≥ 10 units per week. Groups can change. Coverage is measured against purchases. Shelf availability is unknown.","周均低于 1 件为低量，1 至不足 10 件为中量，10 件及以上为高量。分组会随时间变化。这里用购买量检查覆盖率，无法推算真实货架有货率。")}</p>
+ ${details(L('Why show two coverage rates?','为什么给出两种覆盖率？'),`<p>${L(`Strict coverage P(Y &lt; Q) is ${pct(ours.less_than)}. Including equal counts gives ${pct(ours.coverage)}. Counts are discrete, so even a correctly specified quantile can overshoot its nominal target. The forecast mean has ${pct(ours.point_bias)} aggregate bias.`,`严格小于时为 ${pct(ours.less_than)}，允许相等时为 ${pct(ours.coverage)}。计数是离散的，即使分位数设定正确，两种比率也可能分处目标两侧。均值预测总偏差为 ${pct(ours.point_bias)}。`)}</p>`)}</div>
+ <div class="card"><div class="flex"><h3>${L("How sensitive is the headline?","基准取法会改变结论吗？")}</h3><span class="step">3∶1 · ${L("fixed check","固定对照")}</span></div>
+ <p class="sub">${L(`For ${fmt(D.flat)} rows the historical loss has several minimisers. All three comparisons use the same selected orders at 3∶1.`,`有 ${fmt(D.flat)} 行对过去 12 周的拟合有多个同样好的备货量。下表固定 3∶1 与预选策略，只改经验基准的取法。`)}</p>
+ ${table(L(['Empirical rule','Baseline loss','Reduction'],['经验分位数取法','基准损失','降幅']),
+ [['lower',L('Lower · specified','下端 · 原定')],['mid_half_up',L('Midpoint, half up','中点取整')],['upper',L('Upper','上端')]].map(([tag,name])=>[name,fmt(D.ties[tag]),pct(1-35629/D.ties[tag])]),0)}
+ <p class="sub">${L("Compared with the specified rule, 477 products improve, 174 tie and 160 worsen. Of 9,732 decisions, 2,174 improve, 4,859 tie and 2,699 worsen. Larger wins outweigh more frequent losses.","与原定基准相比，477 种商品改善，174 种持平，160 种变差。逐条看，9,732 次决策中有 2,174 次改善、4,859 次持平、2,699 次变差。获益次数更少，但单次获益更大。")}</p></div></div>`;
+ out+=section(L("Could another policy do better?","还有其他策略更好吗？"),L("Development W28–W39  /  evaluation W40–W51","开发 W28–W39  /  评估 W40–W51"));
+ out+=`<div class="card"><h3>${L("The choice stayed fixed after development","开发期结束后保留原选择")}</h3>
+ <p class="sub">${L(`The selected blend scored ${fmt(chosen.loss)} in development at 3∶1. Its mean combines a Poisson tree model (60%) with a product mean adjusted for recent portfolio volume (40%). The ordering rule uses the ${pct(q,1)} Poisson quantile.`,`预选策略在 3∶1 的开发期损失为 ${fmt(chosen.loss)}。预测均值由 60% 泊松提升树和 40% 按整体近期购买量修正的商品均值组成，订货量取泊松分布的 ${pct(q,1)} 分位数。`)}</p>
+ ${table(L(['Policy','Rank','Dev · 3∶1','Test · '+k+'∶1','Mean RMSE','Mean bias'],['策略','排名','开发损失 · 3∶1','评估损失 · '+k+'∶1','均值 RMSE','均值偏差']),
+ scores.map((s,i)=>[nameOf(s.policy)+(s.policy===policy?L(" · selected"," · 预选"):""),i+1,fmt(D.dev.find(t=>t.policy===s.policy).loss),fmt(s.loss),fmt(s.point_rmse,3),pct(s.point_bias)]).slice(0,4),rank-1)}
+ ${details(L('All 15 strategies and stability checks','展开全部 15 种策略与稳定性检查'),table(L(['Policy','Rank','Dev · 3∶1','Test · '+k+'∶1','Short','Excess'],['策略','排名','开发损失 · 3∶1','评估损失 · '+k+'∶1','少备','多备']),
+ scores.map((s,i)=>[nameOf(s.policy),i+1,fmt(D.dev.find(t=>t.policy===s.policy).loss),fmt(s.loss),fmt(s.short),fmt(s.excess)]),rank-1)+
+ `<p>${L(`Against the 12-week empirical rule at ${k}∶1, the middle 95% of 3,000 paired two-week circular block resamples spans ${pct(inter.p025)} to ${pct(inter.p975)} lower loss. This is descriptive evidence from only 12 weeks. Keeping the original 3∶1 quantities and rescoring at ${k}∶1 gives ${fmt(act)}, versus ${fmt(ours.loss)} after changing the quantile.`,`以 12 周经验分位数为基准，在 ${k}∶1 下按两周循环分块、配对重抽 3,000 次，中间 95% 的降幅范围为 ${pct(inter.p025)} 至 ${pct(inter.p975)}。只有 12 个评估周，仅描述变动。保留 3∶1 的原订货量并按 ${k}∶1 重新计分，损失为 ${fmt(act)}，重新选分位数后为 ${fmt(ours.loss)}。`)}</p>`)}
+ </div>`;
+ return out;
+}
+
+
+function capacity(){
+ const p=S.ceiling,m=S.scenario;
+ const totals=D.cap.filter(x=>x.percent===p);
+ const get=(a,b)=>totals.find(x=>x.method===a&&x.band===b);
+ const values=(a,k)=>sum(totals.filter(x=>x.method===a),k);
+ const series=a=>Array.from({length:12},(_,i)=>sum(D.capWeek.filter(x=>x.percent===p&&x.week===i+40&&x.method===a),'loss'));
+ const own=series(m),base=series("proportional"),wins=own.filter((v,i)=>v<base[i]).length;
+ const gain=1-sum(own)/sum(base),exp=1-values(m,'model_loss')/values('proportional','model_loss');
+ const delta=values(m,'loss')-values("proportional",'loss');
+ const rows=groups.map(b=>{
+  const a=get(m,b),r=get('proportional',b);
+  return [bandName(b),fmt(r.planned),fmt(a.planned),signed(a.planned-r.planned),change(a.short-r.short),change(a.excess-r.excess),change(a.loss-r.loss)]
+ });
+ const shared=m==='poisson',t=L("Capacity","每周上限");
+ let s=intro(L("Exploratory   /   W40–W51   /   shortfall weight 3","探索分析   /   W40–W51   /   固定 3∶1"),
+  L("Who gets the last unit of space?","仓位有限，最后一件给谁？"),
+  L("All methods share the same weekly limit. The limit is a percentage of the previous four weeks’ average total purchases, rounded down. Each unit uses one slot.","每周上限取前四周平均购买总量的一定比例，向下取整。假设每件商品占一个仓位，所有方案使用同样的上限。"));
+ s+=`<div class="toolbar"><div class="label">${t}${switcher("ceiling",[90,100,110],t,x=>x+'%')}</div>
+ <div class="label">${L("Compare with pro rata","与等比例比较")}${switcher("scenario",['poisson','within_band'],L('Allocation rule','分配规则'),rule)}</div></div>`;
+ s+=`<div class="hero">${feature(pct(Math.abs(gain)),gain>=0?L("LOWER SIMULATED LOSS","模拟损失下降"):L("HIGHER SIMULATED LOSS","模拟损失上升"),L(`${wins} of 12 weeks beat pro rata`,`12 周中有 ${wins} 周优于等比例分配`),[[rule('proportional'),fmt(sum(base))],[rule(m),fmt(sum(own))],[L('Loss change','损失变化'),signed(delta)]],L(`All rules used ${fmt(values(m,'planned'))} slots over 12 weeks. This comparison isolates how those slots were assigned.`,`三种分配法在 12 周内都用了 ${fmt(values(m,'planned'))} 个仓位，差别来自分给了哪些商品。`))}
+ ${chartCard(L('Weekly loss under the ceiling','相同上限下的每周损失'),own,base,rule(m),rule('proportional'))}</div>`;
+ s+=section(L("Whose orders change?","哪些商品拿到了更多配额？"),L("Changes relative to pro rata","变化量均相对等比例分配"));
+ s+=`<div class="card"><h3>${shared?L("One queue across all products","所有商品共同竞争仓位"):L("Reallocate inside each band only","只在同一销量组内重新分配")}</h3>
+ <p class="sub">${shared?L("Rank extra units by their expected reduction in loss. The queue compares units across all products, so low-volume products can give up slots to faster sellers.","先计算每多备一件能降低多少预期损失，再在所有商品间依次分配。低销量商品的配额可能转给高销量商品。"):L("Keep each group’s proportional total. Rank extra units within that group only. Equal group totals do not guarantee the same availability for each product.","保留等比例方案给每个销量组的总件数，各组内部依次分配。即使每组总量不变，单个商品的备货量仍可能改变。")}</p>
+ ${table(L(['Volume','Pro rata','New units','Δ units','Δ short','Δ excess','Δ loss'],['销量组','等比例件数','分配后件数','件数变化','少备变化','多备变化','损失变化']),rows)}
+ <p class="sub">${L("Previous 12-week mean per product. Low &lt; 1, mid 1 to &lt; 10, high ≥ 10. Smaller loss is better.","分组按过去 12 周商品平均购买量。低量组不足 1 件，中量组 1 至不足 10 件，高量组至少 10 件。损失越低越好。")}</p></div>`;
+ s+=note(shared?L(`High-volume rows lose ${fmt(get('proportional','high').loss-get(m,'high').loss)} fewer points. Low and mid volumes together lose ${fmt(sum(own)-sum(base)+get('proportional','high').loss-get(m,'high').loss)} more. A total-loss target can conflict with a range-availability target.`,`高量组少损失 ${fmt(get('proportional','high').loss-get(m,'high').loss)} 分，低量与中量组合计多损失 ${fmt(sum(own)-sum(base)+get('proportional','high').loss-get(m,'high').loss)} 分。只看总损失，容易忽略低销量商品的供应问题。`):L("Keeping group totals slightly increases realised loss at all three limits. It protects the group allocation only. A per-product availability target would require a different constraint.","三个上限下，保留各组总量的实际回放损失都略高于等比例方案。如果业务在意单品有货率，需要另设约束。"),true);
+ s+=`<div class="cols"><div class="card"><h3>${L("Expected gain versus replay","模型预期和回放结果")}</h3>
+ ${bars([[L("Pro rata · replay","等比例 · 回放"),sum(base)],[L("Pro rata · model expectation","等比例 · 模型预期"),values('proportional','model_loss'),'alt'], [rule(m)+L(" · replay"," · 回放"),sum(own),'main'],[rule(m)+L(" · model expectation"," · 模型预期"),values(m,'model_loss'),'alt']])}
+ <p class="sub">${L(`The Poisson model implied a ${pct(exp)} reduction against its own pro rata expectation. Replay gave a ${pct(Math.abs(gain))} ${gain>=0?'reduction':'increase'}. Exact allocation cannot correct a misspecified distribution.`,`按泊松模型预计，相对等比例的损失会下降 ${pct(exp)}。购买记录回放显示实际${gain>=0?'下降':'上升'} ${pct(Math.abs(gain))}。分配算法精确，也可能因分布假设偏差而失效。`)}</p></div>
+ <div class="card"><h3>${L("Three limits, four rules","三档上限，四条规则")}</h3>
+ ${table(L(['Limit','Pro rata','Shared','By band','Empirical'],['上限','等比例','跨组','组内','经验分布']),[90,100,110].map(v=>[v+'%',...['proportional','poisson','within_band'].map(a=>fmt(sum(D.cap.filter(e=>e.percent===v&&e.method===a),'loss'))),fmt(D.empCap.find(e=>e.percent===v&&e.method==='empirical').loss)]),[90,100,110].indexOf(p))}
+ <p class="sub">${L("The empirical queue uses the last 12 purchases for each product. All other rules use the same fitted means. Loss is measured in scenario units.","经验分布使用每种商品此前 12 周的购买量。其余三条规则使用同一个均值模型。表中是模拟总损失。")}</p>
+ <div class="space">${link('plan',L('Try a limit on W52','试着分配下一周的仓位'))}</div></div></div>`;
+ s+=note(L("Research status · This exercise was designed after the main backtest. The group constraint was added after seeing the shift toward high-volume products. Each comparison is exploratory.","研究顺序 · 仓位上限是在主回测后增加的。观察到配额偏向高量组后，又加入了固定组别总量的实验。这些比较都属于事后探索。"));
+ return s;
+}
+
+
+function allocate(ratio,limit){
+ const offset=4+D.ratios.indexOf(ratio);
+ const rows=D.plan.map((t,i)=>({i,item:t[0],mean:t[1],prior:t[2],zero:t[3],band:t[2]<1?'low':t[2]<10?'middle':'high',q:t[offset],tail:t[t.length-1],allocated:0,within_band:0}));
+ const total=sum(rows,'q'),used=Math.min(limit,total),budget={low:0,middle:0,high:0};
+ for(const r of rows){r.proportional=Math.floor(r.q*used/total);r.rest=r.q*used%total}
+ const priority=rows.slice().sort((a,b)=>b.rest-a.rest||a.i-b.i);
+ const extras=used-sum(rows,'proportional');
+ for(let j=0;j<extras;j++)priority[j].proportional++;
+ for(const r of rows)budget[r.band]+=r.proportional;
+ for(let j=0;j<total;j++){
+  const unit=rows[D.queue[j]];
+  if(j<used)unit.allocated++;
+  if(budget[unit.band]>0){budget[unit.band]--;unit.within_band++}
+ }
+ if(sum(rows,'allocated')!==used||sum(rows,'within_band')!==used||sum(rows,'proportional')!==used)throw Error("Capacity mismatch");
+ return rows;
+}
+const planLabels=m=>m==='allocated'?rule('poisson'):rule(m);
+const sortLabels=m=>({allocated:L("Selected units ↓","当前分配从多到少"),item:L("Product code","商品编号"),gap:L("Largest cut first","优先查看削减最多的商品"),diff:L("Largest change vs pro rata","与等比例差异最大"),zero:L("Most zero weeks","零购买周最多")})[m];
+function plan(){
+ const lim=L("Weekly capacity in units","一周可用仓位数"),how=L("Rule","分配方法");
+ return intro(L("Unscored example   /   public products only","未评分示例   /   只使用公开商品"),
+   L("Build a one-week plan","模拟下一周的备货量"),
+   L("W52 follows the last available week. Its purchases are unknown. Choose a common cost ratio and an upper bound, then compare the resulting product quantities.","W52 是数据结束后的第一周，真实购买量未知。调整单位损失比和总仓位上限，比较三种分配法给每个商品的数量。"))+
+ `<div class="toolbar">${weight()}<div class="label">${how}${switcher("which",["allocated","within_band","proportional"],how,planLabels)}</div></div>
+ <div class="card"><div class="flex"><h3>${lim}</h3><div class="flex"><button id="reset">${L("Prior four-week average","恢复前四周均值")}</button><input id="capInput" type="number" min="0" max="${D.queue.length}" step="1" value="${S.limit}" aria-label="${lim}"></div></div>
+ <input aria-label="${lim}" type="range" id="capacityRange" min="0" max="${D.queue.length}" value="${S.limit}" step="1">
+ <div class="flex muted small"><span>0</span><span>${L('Default 7,161 · one unit per slot','默认 7,161 · 每件占一格')}</span><span>${fmt(D.queue.length)}</span></div></div>
+ <div id="planTiles" class="tiles space" aria-live="polite"></div>
+ <div id="planNotice"></div>
+ <div class="card"><div class="toolbar"><h3>${L("Product allocations","商品分配明细")}</h3>
+ <button id="csv" class="solid">${L("Export all 811 · CSV","导出全部 811 行 · CSV")} ↓</button></div>
+ <div class="toolbar"><input id="search" type="search" maxlength="25" aria-label="${L("Product search","搜索商品")}" placeholder="${L("Product, e.g. P10","输入编号，如 P10")}">
+ <label>${L("Sort by","排序")}<select id="sort">${options(["allocated","item","gap","diff","zero"],S.sort,sortLabels)}</select></label></div>
+ <div id="items"></div><div id="paginator" class="flex paginator"></div>
+ <p class="sub">${L("Bars show the last 12 observed purchases, oldest first. Scales vary by product. Mean refers to the forecast before applying a loss ratio. Positive differences indicate extra units relative to pro rata.","小图从左到右为此前 12 周的购买量，每个商品独立缩放。均值为设置损失比之前的预测。差值为正表示比等比例方案多分到货。")}</p></div>
+ ${note(L("A classroom simulation using equal unit sizes. None of these quantities accounts for current stock, case packs, supplier lead times, lost sales or returns. The export contains only public product codes and simulated quantities.","这里只模拟相同大小的商品。现有库存、整箱约束、交货期、流失需求与退货均未记录。导出文件只含公开商品的汇总信息和模拟数量。"),true)}`;
+}
+function spark(a){
+ const max=Math.max(1,...a);
+ return `<svg class="barspark" width="96" height="25" viewBox="0 0 96 25" role="img" aria-label="${a.join(', ')}"><title>${a.join(" · ")}</title>${a.map((n,i)=>{const h=n===0?1:Math.max(2,Math.round(n/max*22));return `<rect width="6" rx="1" x="${8*i}" y="${24-h}" height="${h}" fill="${n===0?'#bbcbc5':i>=8?'#097e70':'#95b9af'}"/>`}).join("")}</svg>`;
+}
+let planRows=[];
+function paintPlan(){
+ planRows=allocate(S.ratio,S.limit);
+ const used=sum(planRows,S.which),max=sum(planRows,"q");
+ const cuts=planRows.filter(x=>x[S.which]<x.q).length;
+ $("#capInput").value=S.limit;$("#capacityRange").value=S.limit;
+ $('#planTiles').innerHTML=tile(L('Unconstrained','无上限时'),fmt(max),L("units requested","建议备货量"))+tile(L('Allocated','本次分配'),fmt(used),planLabels(S.which))+tile(L('Products cut','减少备货的商品'),fmt(cuts),L("of 811 products","共 811 种商品"))+tile(L("Spare slots","剩余仓位"),fmt(S.limit-used),L("unused capacity","上限允许剩余"));
+ const totals=groups.map(b=>bandName(b)+" · "+fmt(sum(planRows.filter(z=>z.band===b),S.which)));
+ $('#planNotice').innerHTML=note(`<div class="flex"><b>${L("Allocated across activity bands","各销量组分到的件数")}</b> <span>${totals.join("　/　")}</span></div>`);
+ S.page=0;paintTable();
+}
+function paintTable(){
+ const col=S.which;
+ const byCode=(a,b)=>Number(a.item.slice(1))-Number(b.item.slice(1));
+ const order={allocated:(a,b)=>b[col]-a[col],item:byCode,gap:(a,b)=>b.q-b[col]-a.q+a[col],
+  diff:(a,b)=>Math.abs(b[col]-b.proportional)-Math.abs(a[col]-a.proportional),zero:(a,b)=>b.zero-a.zero};
+ const term=S.search.trim().toUpperCase();
+ const exact=/^[0-9]+$/.test(term)?'P'+term:term;
+ const shown=planRows.filter(r=>r.item.includes(term)).sort((a,b)=>
+   Number(b.item===exact)-Number(a.item===exact)||order[S.sort](a,b)||byCode(a,b));
+ const each=12,count=Math.max(1,Math.ceil(shown.length/each));
+ S.page=Math.min(count-1,Math.max(0,S.page));
+ const chunk=shown.slice(S.page*each,(S.page+1)*each);
+ const columns=L(["Product","Band","Prior 12","Zeros","Mean","No limit","Pro rata","Selected","Δ units"],["商品","分组","过去 12 周","零购买周","预测均值","无上限","等比例","当前分配","差值"]);
+ $('#items').innerHTML=shown.length?table(columns,chunk.map(x=>[`<b>${x.item}</b>`,bandName(x.band),spark(x.tail),x.zero,fmt(x.mean,2),x.q,x.proportional,`<b class="teal">${x[col]}</b>`,signed(x[col]-x.proportional)]),-1,'planTable'):note(L("No matching product. Clear the search to see all products.","没有匹配的商品。清空搜索框可查看全部商品。"));
+ $('#paginator').innerHTML=`<span>${L(`${shown.length} products · page ${S.page+1} of ${count}`,`${shown.length} 种商品 · 第 ${S.page+1} / ${count} 页`)}</span><div class="flex"><button id="prev" ${S.page===0?'disabled':''}>← ${L("Prev","上一页")}</button><button id="next" ${S.page===count-1?'disabled':''}>${L("Next","下一页")} →</button></div>`;
+ $("#prev").onclick=()=>{S.page--;paintTable()};$("#next").onclick=()=>{S.page++;paintTable()};
+}
+function bindPlan(){
+ $('#search').value=S.search;
+ $('#search').oninput=e=>{S.search=e.target.value;S.page=0;paintTable()};
+ $('#sort').onchange=e=>{S.sort=e.target.value;S.page=0;paintTable()};
+ $('#reset').onclick=()=>{S.limit=D.limit;paintPlan()};
+ const changeLimit=e=>{let v=e.target.valueAsNumber;S.limit=Number.isFinite(v)?Math.min(D.queue.length,Math.max(0,Math.round(v))):D.limit;paintPlan()};
+ $('#capInput').onchange=changeLimit;$('#capacityRange').oninput=changeLimit;
+ $('#csv').onclick=()=>download(`uci_W52_k${S.ratio}_capacity${S.limit}_${S.which}.csv`,
+ ["public_product","target_week","mean","prior_12_mean","band","ratio","capacity","unconstrained","proportional","shared_pool","within_band","selected_rule","selected_quantity"],
+ planRows.map(r=>[r.item,"W52",r.mean,r.prior,r.band,S.ratio,S.limit,r.q,r.proportional,r.allocated,r.within_band,S.which,r[S.which]]));
+ paintPlan();
+}
+
+
+function stores(){
+ const tab=S.stage,list=D.stores.filter(r=>r.period===tab);
+ const get=k=>list.find(r=>r.model===k),n=get('H0').n;
+ const titles={later:L('W97–132 · 3 windows','W97–132 · 三窗口'),replay:L('W133–156 · replay','W133–156 · 回放'),archive:L('W133–156 · other rows','W133–156 · 额外样本')};
+ const stageNote=tab==='archive'?L("Same 24 weeks. These 16,763 additional complete positive rows are scored with sample-trained models. All are from the same retailer and calendar.","同一零售商、同一时期的 16,763 条完整正销量记录，均未收录于课程样本。评分时模型仅用原样本训练。"):
+ tab==='later'?L("Each origin predicts 12 weeks without updates. RMSE and MAE average three windows equally. WAPE and bias pool all rows.","每个起点一次预测 12 周，中途不更新。RMSE 和 MAE 取三窗口等权平均，WAPE 与偏差按全部记录合并计算。"):
+ L("One batch of 24 weeks from origin 132. Prior work already examined these rows. Treat the result as a replay.","从第 132 周起一次预测 24 周。这段数据曾用于早期项目，结果属于历史回放。");
+ let out=intro(L("Separate study   /   77 stores   /   12 products","独立研究   /   77 家门店   /   12 种商品"),
+ L("What was known at forecast time?","预测时，哪些信息已经知道？"),
+ L("A retrospective sample of 9,996 positive sales records. Forecasts apply to the recorded store–item weeks. Missing combinations have unknown sales and are never filled with zero.","回顾性样本的 9,996 行门店周销量全部为正。只评估有记录的门店、商品和周。缺失组合的销量未知，不能补成零。"));
+ out+=`<div class="toolbar">${switcher("stage",["later","replay","archive"],L("Scoring window","评分窗口"),v=>titles[v])}<b class="muted small">${fmt(n)} ${L('scored rows','条评分记录')}</b></div>`;
+ const card=(head,why,base,candidate,alt)=>{
+  const codes=[base,candidate,...(alt?[alt]:[])],vals=codes.map(get);
+  const gain=1-get(candidate).mean_rmse/get(base).mean_rmse;
+  const titles={H0:L("Historical mean","历史均值"),H9:L("Pooled NB2","收缩 NB2"),M4:L("Additive Poisson","加性泊松"),P9:L("Varying slopes","商品差异斜率"),P1:L("Simpler challenger","简化模型")};
+  return `<div class="card"><h3>${head}</h3><p class="sub">${why}</p>
+  <div class="stat ${gain>=0?'good':'bad'}">${signed(-gain*100,2)}%</div>
+  <p class="sub">${L(`RMSE change for ${candidate} vs ${base} · lower is better`,`${candidate} 相对 ${base} 的 RMSE 变化 · 越低越好`)}</p>
+  ${bars(vals.map((v,i)=>[v.model+' · '+titles[v.model],v.mean_rmse,['','main','alt'][i]]),3)}
+  ${table(L(['Model','MAE','WAPE','Bias'],['模型','MAE','WAPE','总偏差']),vals.map(v=>[v.model,fmt(v.mean_mae,3),pct(v.pooled_wape),pct(v.pooled_bias)]),1)}
+  ${!alt?`<p class="sub">${L('H0 has lower average RMSE over the three later windows. In the replay H9 reduces RMSE but increases MAE, WAPE and total bias.','仅有历史信息时，三窗口的平均成绩支持保留简单均值 H0。末段回放中 H9 的 RMSE 更低，但 MAE、WAPE 与总偏差更高。')}</p>`:''}
+  </div>`;
+ };
+ out+=`<div class="cols">${card(L("History only","只用历史信息"),L("Supplied product and store IDs, a calendar week and earlier sales. No current promotion or price.","只给出门店、商品编号和周次，用以往销量训练。不用当期促销或价格。"),'H0','H9')}
+ ${card(L("With same-week prices and promotions","另给当周价格与促销"),L("These inputs match recorded transactions. Whether they were known in advance is unverified.","价格和促销来自当期记录，无法证实是否能提前获得。这是给定条件下的估计。"),'M4','P9','P1')}</div>`;
+ out+=note(`<p>${stageNote}</p><p>${L("H9 and P9 were selected on earlier windows. The simpler P1 had lower later RMSE. It remains a comparison, since choosing it now would use the evaluation results.","H9 与 P9 在更早的窗口中选定。更简单的 P1 在后段的 RMSE 更低，保留作对照。看完评估结果后再换主模型会引入选择偏差。")}</p>`);
+ if(tab==='later'){
+ const models=['H0','H9','M4','P9','P1'];
+ out+=`<div class="card">${details(L("See RMSE at all three forecast origins","查看三次起报的 RMSE"),table([L('Weeks','预测周'),...models],[96,108,120].map(t=>[`W${t+1}–${t+12}`,...models.map(m=>fmt(D.folds.find(r=>r.origin===t&&r.model===m).rmse,3))])))}</div>`;
+ }
+ out+=section(L("Does more history help the same rule?","不换算法，补全历史有用吗？"),L('Separate exploratory test · original sample queries','单独探索 · 只在原样本上评分'));
+ const depthTable=['W97-132','W133-156'].map(p=>{
+  const rows=D.depth.filter(x=>x.period===p),a=rows.find(x=>x.model==='A'),b=rows.find(x=>x.model==='B'),c=rows.find(x=>x.model==='C');
+  const counts=D.support.filter(x=>x.period===p);
+  return [p,counts.map(x=>x.median_prior_rows).join(" → "),fmt(a.rmse,3),fmt(b.rmse,3),`<b class="teal">${pct(1-b.rmse/a.rmse)}</b>`,fmt(c.rmse,3)]
+ });
+ out+=`<div class="card"><h3>${L("Holding the forecast rule fixed","固定门店与商品的历史均值规则")}</h3>
+ <p class="sub">${L("All 9,996 keys matched a larger archive. It contains 101,274 other positive records for the same products. Here the rule is refitted using only records at or before each origin. The sample is already present once in the archive.","9,996 个键都能在同源档案中唯一匹配，另有 101,274 条同商品的正销量记录。每个起点只允许使用此前及当周的档案历史，样本本身已包含在档案内，不重复加入。")}</p>
+ ${table(L(['Period','Median prior rows','Sample RMSE','Richer RMSE','Reduction','Recency RMSE'],['评分周','历史行数中位数','样本 RMSE','扩展历史 RMSE','降幅','近期加权 RMSE']),depthTable)}
+ <p class="sub">${L("Here RMSE pools rows, unlike the three-window average above. A fixed 13-week half-life worsens the first comparison and overpredicts by 10.93% in the replay. The larger archive also changes the mix of observations.","这里合并所有记录算 RMSE，与上方三窗口平均口径不同。固定 13 周半衰期的近期加权法在前段表现变差，末段总量高估 10.93%。档案也改变了历史记录的构成，不能据此断言因果收益。")}</p></div>`;
+ out+=section(L("What would make this operational?","真正落地还缺什么？"),L("Evidence from the sample and replay","原样本与末段回放"));
+ out+=`<div class="trio">${metric("878 / 9,952","8.82%",L("Eligible rows with an exact prior-week record for the same pair. Median observed gap is eight weeks.","有同店同商品上一周记录的比例。相邻两条记录的周次间隔中位数为 8 周。"))}
+ ${metric(L("P9 · replay promo rows","P9 · 末段促销行"),"25.29%",L("These rows account for 63.90% of squared error. Their WAPE is 35.28% versus 38.61% on regular rows.","占平方误差的 63.90%。促销行 WAPE 为 35.28%，非促销行为 38.61%。"))}
+ ${metric(L("Price evidence","价格核对"),"9,996 / 9,996",L("Recorded spend divided by units equals price. Direction and forecast-time availability remain unknown.","存档销售额除以件数与记录价格一致。计算方向和何时可获得仍然未知。"))}</div>`;
+ out+=`<div class="card space">${details(L("Discount sensitivity · 334 eligible replay rows","折扣输入变化 · 334 条符合条件的回放记录"),`<p>${L("Only change promotional discounts within each product and flag combination’s historical range. The observed outcomes stay fixed. This tests input error and says nothing causal about changing a price.","只在同商品、同促销标记组合的历史区间内调整折扣，保持实际销量不变。这里评估录入误差的影响，无法推断打折带来的因果效果。")}</p>`+
+ table(L(['Discount shift','Rows changed','All-row mean','All-row RMSE','Bias'],['折扣变化','改变行数','全部行均值','全部行 RMSE','偏差']),D.stress.map(z=>[signed(z.change*100)+L(' pp',' 个百分点'),z.affected,fmt(z.mean_prediction,3),fmt(z.rmse,3),pct(z.bias)]),1))}</div>`;
+ out+=note(L("Request a dated range plan, planned prices and promotions, stock on hand and stockout flags before testing replenishment on these stores. The public planning example uses a different dataset.","若要模拟这些门店的补货，需要带时间戳的上架清单、计划价格和促销、现有库存与缺货标记。公开订货模拟使用另一套数据。"),true);
+ return out;
+}
+
+
+const external=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const uci=()=>external('https://doi.org/10.24432/C5XS4Q','Sales Transactions Weekly');
+const cc=()=>external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
+const archive=()=>external('https://github.com/sanyamjain15/Breakfast-At-The-Frat/tree/c9277636425ee791700ddbd3c219d69f174bdd48/dunnhumby_Breakfast-at-the-Frat',L("Pinned third-party archive","固定版本的第三方存档"));
+function evidence(){
+ const sources=[
+  [L('Purchases · public','购买量 · 公开'),`Tan, J. (2014). ${uci()}. UCI Machine Learning Repository. ${cc()}. ${L("Kept product codes and W0–W51 counts. Sorted by code and removed the derived columns.","保留商品编号和 W0–W51 数量，按编号排序，删除整年派生列。")}`],
+  [L('Sales · aggregate only','门店销量 · 仅汇总'),`${external('https://www.dunnhumby.com/source-files/','dunnhumby')} · ${archive()}. ${L("Only aggregate evidence from the store sample and same-source archive is distributed. The two studies never exchange rows or fitted coefficients.","门店样本与同源档案只发布汇总。两项研究没有混合样本，也没有迁移拟合参数。")}`],
+  [L('Forecast design','预测设计'),`Hyndman &amp; Athanasopoulos, ${external('https://otexts.com/fpp3/toolbox.html','Time series cross-validation')} · ${external('https://otexts.com/fpp3/regression.html','Forecasting with regression')}.`],
+  [L('Ordering decisions','订货决策'),`MIT OpenCourseWare, ${external("https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/a6608e17a8ec8957ab797240629d9d6a_lec6_invntry.pdf#page=20","Inventory management · p. 20")}.`]];
+ const text=(title,desc)=>`<h3>${title}</h3><p class="sub">${desc}</p>`;
+ return intro(L("Evaluation record   /   17 December 2026","研究记录   /   2026 年 12 月 17 日"),L("Two questions, two datasets","两项研究分别回答什么？"),L("The store sample tests which predictors can be trusted. A separate public matrix supports the ordering exercise. The first study cannot validate the second.","门店样本检验哪些信息可用于预测，公开购买量矩阵用来模拟订货。两套数据不能相互验证。"))+
+ `<div class="cols"><div class="card">${text(L('01   ·   Public benchmark','01   ·   公开基准'),L("811 products × 52 ordered weeks, including 11,899 explicit zeros. Normalised values, minima and maxima were dropped before building lag features.","811 种商品 × 52 周，含 11,899 个明确记录的零值。删除整年归一化列和极值后，再构建滞后特征。"))}
+ <ol><li>W0–W27　${L('Initial history.','初始历史。')}</li><li>W28–W39　${L('Choose among 15 rules at 3∶1. Prefer the simpler choice within 0.5% of minimum loss.','以 3∶1 比较 15 种策略。在最低损失的 0.5% 内优先选择较简单的策略。')}</li><li>W40–W51　${L("Retrain on previous weeks only, keeping the same rule. The next week enters history only after it ends.","固定规则，每周滚动训练。只在该周结束后才把购买量加入历史。")}</li><li>W52　${L("No actuals. An editable example only.","无真实结果，仅作可调示例。")}</li></ol>
+ <div class="code">L(Q,Y) = k · max(Y − Q, 0) + max(Q − Y, 0)
+τ = k / (k + 1)
+Q* = min { q ∈ ℕ₀  |  F(q) ≥ τ }</div>
+ <p class="sub">${L("The extra gain from unit j is k − (k + 1)F(j − 1). It is non-increasing in j. With equal-sized units and no minimum, take the largest positive gains first.","第 j 件的边际期望收益为 k − (k + 1)F(j − 1)，会随 j 增大而不增。假设每件等大且无最低配额，优先分配正收益最高的件数。")}</p></div>
+ <div class="card">${text(L("02   ·   Store records","02   ·   门店记录"),L("156 weeks, indexed from 1. Development and subsequent evaluations use a fixed origin with no within-window updates. This is retrospective evidence.","156 周，从 1 编号。每个窗口开始时固定起点，中间不更新。这是回顾性证据。"))}
+ <ol><li>${L("Train through weeks 48, 60, 72, 84. Compare 34 candidates on the next 12 weeks at each origin. D1 tests the predictive contribution of promotion flags.","用到第 48、60、72、84 周，分别预测随后 12 周。比较 34 个候选模型，另用 D1 检查促销标记的作用。")}</li>
+ <li>${L("Hold the selected specifications fixed. Repeat at weeks 96, 108 and 120. Replay 24 weeks from week 132.","固定模型设定，在第 96、108、120 周重新估计。从第 132 周起回放 24 周。")}</li>
+ <li>${L("Check additional rows for the same weeks. Separately change the historical coverage, retaining the original test rows.","先用相同周的额外记录核查覆盖变化。另一项探索只改变历史覆盖，保持原评分记录不变。")}</li></ol>
+ <div class="code">RMSE = √mean((ŷ − y)²)
+WAPE = Σ |ŷ − y| / Σ y
+Bias = Σ (ŷ − y) / Σ y</div>
+ <p class="sub">${L("A positive bias means overprediction. H9, P1 and P9 shrink store–product effects. P9 also allows product-level promotion responses. No direct price effect is identified.","正偏差代表总量预测偏高。H9、P1 与 P9 对门店与商品的交互项进行收缩，P9 还允许促销响应因商品而异。无法识别价格的因果效应。")}</p></div></div>
+ ${section(L("Reproducibility and provenance","复现与来源"))}
+ <div class="cols"><div class="card">${text(L('Run locally from the project folder','在项目根目录复现'),L("Use an isolated Python environment. The public study and the synthetic store demo run without credentials. Select an empty output directory for each run.","建议使用独立的 Python 环境。公开实验和合成门店示例均不需要登录。每次运行请选择新的输出目录。"))}
+ <pre class="code">python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m retail_lab public --out runs/public
+python -m retail_lab demo --out runs/demo
+python -m retail_lab plan --capacity 7161 --out runs/plan</pre>
+ <p class="sub">${L("The project contains aggregate CSVs, model specifications, checksums, SQL and independent numerical checks. A synthetic run will not reproduce private scores.","项目提供汇总 CSV、模型设定、哈希值、SQL 和独立数值核查。合成示例只复现方法，不会复现私有样本的分数。")}</p></div>
+ <div class="card"><h3>${L("Sources","参考资料")}</h3>${sources.map(([label,t])=>`<p class="sub"><b>${label}</b>　${t}</p>`).join("")}</div></div>
+ ${note(L("This is an AI-assisted extension of an earlier learning project. The analysis plans are local records. The distributional assumptions and costs are hypothetical. No organisational deployment or financial impact is claimed.","本项目在以往学习项目基础上借助 AI 扩展。所有分析计划均为本地记录。分布与损失代价是模拟假设，未在企业部署，也没有验证财务收益。"))}`;
+}
+function paint(){
+ currentPlot=null;
+ document.documentElement.lang=S.lang==='zh'?'zh-CN':'en';
+ document.title=`${L(...pages[S.tab])} · Retail Demand Lab`;
+ $("#brand").href='#'+S.lang+'/backtest';
+ $("#nav").innerHTML=Object.keys(pages).map(k=>`<a href="#${S.lang}/${k}" ${S.tab===k?'aria-current="page"':''} aria-label="${L(...pages[k])}"><span class="longname">${L(...pages[k])}</span><span class="shortname">${L(...shortPages[k])}</span></a>`).join("");
+ $('#lang').textContent=L("中文","English");
+ $('#main').innerHTML=({backtest,capacity,plan,stores,evidence})[S.tab]();
+ $('#foot').innerHTML=`<div class="flex"><p>${L("AI-assisted portfolio study · No live orders. Public derivative","AI 辅助的作品集研究 · 无真实下单。公开数据衍生自")}　Tan, J. (2014). ${uci()} · UCI · ${cc()}.</p>${link('evidence',L("Data and methods","数据与方法"))}</div>`;
+ if(S.tab==='backtest')$('#ref').onchange=e=>{S.ref=e.target.value;paint();$('#ref').focus({preventScroll:true})};
+ if(S.tab==='plan')bindPlan();
+ if(currentPlot)drawPlot();
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-key]');
+ if(!b)return;
+ const key=b.dataset.key,val=b.dataset.val;
+ S[key]=typeof S[key]==='number'?Number(val):val;
+ paint();
+ $(`button[data-key="${key}"][data-val="${val}"]`).focus({preventScroll:true});
+});
+function route(){
+ const [lang,tab]=location.hash.slice(1).split('/');
+ if(['en','zh'].includes(lang))S.lang=lang;
+ if(Object.hasOwn(pages,tab))S.tab=tab;
+ paint();window.scrollTo(0,0);
+}
+$('#lang').onclick=()=>{location.hash=L("zh","en")+'/'+S.tab};
+addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "rows": {
+    "improved": 2174,
+    "tied": 4859,
+    "worse": 2699
+  },
+  "products": {
+    "improved": 477,
+    "tied": 174,
+    "worse": 160
+  },
+  "weeks": {
+    "improved": 12,
+    "tied": 0,
+    "worse": 0
+  }
+}

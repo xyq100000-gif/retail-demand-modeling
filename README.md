@@ -1,88 +1,75 @@
-# Interpretable Retail Demand Modeling with Heterogeneity Controls and Time-Aware Validation
+# Retail Demand Lab
 
-This project studies weekly frozen-pizza sales using interpretable statistical models for overdispersed count data. The main question is:
+**Which products should receive limited space, and what information was actually available when the order was made?**
 
-> When predicting weekly retail demand, how much do model family, heterogeneity controls, and validation design change the conclusion?
+A Python, SQL and R portfolio study with two distinct datasets. It pairs a public one-week ordering simulation with a retrospective audit of sampled store sales. Each study has its own evaluation period, target and baseline.
 
-## Overview
+[Read the five-page decision memo](reports/Case_Study.pdf) · [Download the bilingual dashboard](https://github.com/xyq100000-gif/retail-demand-modeling/raw/refs/heads/main/index.html) · [Review the methods](docs/methods.md) · [Check the runs](docs/verification.md)
 
-Weekly sales are observed at the store–product–week level. The modeling workflow compares transformed-linear and count-based approaches, then tests whether stronger structure in the data—especially product and store heterogeneity—matters more than small interaction extensions.
+Open the downloaded **index.html** in a browser. No server, account or data upload is required. Select **中文** to switch languages. Try the capacity comparison, then change the limit in the W52 planner and export a simulated order.
 
-The main result is that future-week forecasting improves much more from heterogeneity controls than from interaction tinkering. In particular, adding `UPC` and `STORE_NUM` controls materially reduces holdout error and also shrinks overstated pooled promotion effects.
+[Browse the original R and Quarto study](https://github.com/xyq100000-gif/retail-demand-modeling/tree/archive-v1-store-models) · [Original revision](https://github.com/xyq100000-gif/retail-demand-modeling/commit/13d105b4ab9c4f5b5114b41041e9c2c675a003a4)
 
-## Data scope
+The first version compared six models for recorded store sales. This revision reproduces those benchmarks, checks what was available at forecast time and adds a separate, fully reproducible public ordering study.
 
-The underlying data contain frozen-pizza sales with regular price, realized shelf price, store identifier, product identifier, manufacturer, week index, and promotion flags.
+![Dashboard showing the selected rule and the specified 12-week comparator on all 12 evaluation weeks](reports/dashboard.png)
 
-Because the raw CSV is not distributed in this public repository, place the source file manually at:
+## The decision in three comparisons
 
-```text
-data/raw/grocery.csv
+| Question | Comparison | What happened |
+|---|---|---|
+| What if shortages cost three times as much as excess? | Specified 12-week empirical quantile vs selected model, 9,732 one-week decisions | Simulated loss fell **8.03%**, from 38,739 to 35,629. The selected rule proposed 4,718 more units. Other equally optimal empirical quantile conventions narrowed the advantage to 3.75–3.95%. |
+| What if the same number of units must fit? | Proportional cuts vs allocation by expected marginal benefit, both using 81,810 units | Simulated loss fell **1.88%**, from 44,017 to 43,189. The lowest-volume group’s shortage rose from 575 to 969 units. Protection of slower sellers needs an explicit service objective. |
+| Does a more elaborate store model help? | Equal-weight average RMSE across three later 12-week windows | With history alone, the selected challenger was **0.63% worse** than the historical mean. With same-week price and promotion fields, the conditional challenger reduced RMSE **4.67%** against the earlier additive model. Advance availability of these fields is unverified. |
+
+The two ordering percentages use different comparators. They cannot be subtracted or added. The capacity analysis is exploratory. The simulated losses are hypothetical scores, with no link to realised commercial savings.
+
+**Recommendation.** Test an allocation rule alongside existing orders with real stock, product sizes, lead times and minimum availability requirements. On the sparse sales sample, retain the simple history baseline while collecting more complete historical records. Only use planned prices if timestamped snapshots show what the forecaster actually knew.
+
+## Run it
+
+Use CPython 3.14 in a new environment. The checked Windows run used Python 3.14.3. Installation requires the dependencies or a local wheel cache. Execution after installation uses no network.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/reproduce.py --demo
 ```
 
-## Modeling logic
+On macOS or Linux, use `python3.14 -m venv .venv` and `.venv/bin/python` for the other two commands. Numerical verification was performed on Windows. Other platforms may give small floating-point differences.
 
-The repository is organized around three linked modeling questions:
+The verification command creates a new folder under `runs/` and checks the public result tables, future-label perturbations, integer allocations and the W52 example. It writes a local receipt and individual logs. The optional `--demo` flag runs the store pipeline on artificial data. It cannot reproduce private sales scores.
 
-1. **Model family**: Are count-based models preferable to transformed-linear regression for overdispersed weekly sales?
-2. **Heterogeneity**: Do product and store controls materially change forecasting accuracy and the interpretation of promotion effects?
-3. **Validation design**: Does future-week forecasting lead to the same model ranking as random cross-validation?
+For individual runs, use the environment's Python executable in place of `python` below. Choose a fresh folder for each command.
 
-## Model ladder
-
-| Model | Description | Rolling RMSE | Future holdout RMSE |
-|---|---|---:|---:|
-| M0 | Log-linear baseline + manufacturer + linear trend | 9.980 | 9.458 |
-| M1 | Pooled count baseline + manufacturer + linear trend | 9.671 | 9.013 |
-| M2 | M1 + seasonal harmonics | 9.629 | 9.024 |
-| M3 | M2, but manufacturer replaced by `UPC` fixed effects | 9.221 | 8.732 |
-| M4 | M3 + `STORE_NUM` fixed effects | 7.748 | 6.753 |
-| M5 | M4 + DISPLAY interactions | 7.762 | 6.720 |
-
-![Holdout RMSE across model ladder](figures/holdout_rmse_model_ladder.png)
-
-## Main takeaways
-
-- Moving from the pooled count baseline (M1) to the main upgraded model (M4) reduces future-holdout RMSE from 9.013 to 6.753, a **25.1%** improvement.
-- DISPLAY interactions are directionally sensible but add little predictive value beyond the heterogeneity-controlled model.
-- Pooled promotion coefficients are too large. Once product and store heterogeneity are controlled, the estimated DISPLAY lift shrinks materially.
-- Negative binomial robustness checks confirm real overdispersion, but the main project story is structural: validation design and heterogeneity controls matter more than small family tweaks.
-
-## Repository layout
-
-```text
-retail-demand-modeling/
-├── README.md
-├── .gitignore
-├── data/
-│   ├── README.md
-│   └── raw/
-├── figures/
-├── notebooks/
-│   └── retail_demand_modeling.qmd
-├── results/
-│   ├── stage2_model_summary.csv
-│   ├── stage2_coef_stability.csv
-│   └── stage2_nb_checks.csv
-└── src/
-    ├── 00_setup.R
-    ├── 01_data_prep.R
-    ├── 02_feature_engineering.R
-    ├── 03_model_specs.R
-    ├── 04_validation_helpers.R
-    ├── 05_run_model_comparison.R
-    └── 06_counterfactual_demo.R
+```sh
+python -m unittest discover -s tests -v
+python -m retail_lab public --out runs/public
+python -m retail_lab plan --ratio 3 --capacity 7161 --out runs/plan
+python -m retail_lab demo --out runs/demo
 ```
 
-## Reproducibility
+## Walk through the evidence
 
-1. Put `grocery.csv` at `data/raw/grocery.csv`.
-2. Run `src/05_run_model_comparison.R`.
-3. Inspect the generated `.csv` files in `results/`.
-4. Render `notebooks/retail_demand_modeling.qmd` for the narrative report.
+1. **Backtest.** All 15 rules were compared on W28–W39. A blend was chosen before scoring W40–W51 and ranked third at the primary cost ratio. Inspect [all policies](reports/public/summary.csv), [weekly scores](reports/public/weekly.csv) and [tie conventions](reports/public/tie_checks.csv). There are only 12 evaluation weeks.
+2. **Capacity.** At the main limit the model implied 4.62% less expected loss, whereas the replay showed 1.88%. The final three weeks were worse than pro rata. Review [weekly losses](reports/public/capacity_weeks.csv) and [group totals](reports/public/capacity_bands.csv). Group quotas were introduced after seeing the initial allocation shift.
+3. **W52 planner.** Try a limit of 7,161 and change the loss ratio. The [worked example](reports/public/capacity_group_example.csv) includes one row per public product. W52 is unobserved. No actual order or prediction score exists for it.
+4. **Store study.** Compare [history and contemporaneous estimates](reports/sample/summary.csv) separately. A [different coverage check](reports/archive/coverage_check.csv) uses 16,763 additional same-period observations. In a separate [history experiment](reports/archive/history_depth.csv) the same simple estimator reduced pooled RMSE by 4.77% and 6.63% with richer prior histories.
+5. **Evidence trail.** See the [initial plan](docs/protocol.md), [public selection](docs/public_lock.json), [store selection](docs/sample_lock.json), [independent challenger](docs/peer.md) and [later analyses](docs/methods.md). These are local design records. Older store results had already been inspected.
 
-## Limits
+## Project map
 
-This is a predictive demand-modeling project, not a causal promotion-effects study. Coefficients should be interpreted as predictive associations under observed store–product–week variation.
+| Location | Contents |
+|---|---|
+| [retail_lab/](retail_lab/) | Input validation, fixed-origin estimators, rolling simulation, allocation and provenance checks |
+| [sql/](sql/) | Calendar-gap audit, lagged features and segmented forecast metrics in SQLite |
+| [tests/](tests/) | Unit and integration tests with public, synthetic and aggregate evidence |
+| [scripts/](scripts/) | Independent numerical checks, R replication, dashboard and report builders |
+| [data/](data/README.md) | Public derivative, input contracts and source details |
+| [reports/](reports/) | Aggregate sales evidence, public plans and reproducibility manifests |
 
-The strongest use case is future-week forecasting for already-seen stores and products, not cold-start prediction for new stores or unseen UPCs.
+## Scope and credit
+
+This is an AI-assisted, post-course portfolio extension. AI assistance included model design, software implementation, numerical checks, visualisation and drafting. The earlier model summary is retained as a historical benchmark. The new experiments are separate from the original assessment. No affiliation with the retailers or deployment is implied.
+
+Tan, J. (2014). [Sales Transactions Weekly](https://doi.org/10.24432/C5XS4Q) [Dataset]. UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The distributed derivative keeps the original product identifiers and ordered weekly counts. It removes derived fields and sorts products. See [data notes](data/README.md) for transformations, store provenance and limits on what is distributed.

@@ -1,0 +1,81 @@
+{
+  "protocol_sha256": "c2b68c64be09dfdca9fecde323c3632104be0f81256bacb31081cd94e41bda31",
+  "input_sha256": "16ca6a91fa32c51b109488d604171e086b9387fa75dc675435e47a6657bd1082",
+  "selected": "boost_blend",
+  "stage1": [
+    "mean4",
+    "emp4",
+    "emp12",
+    "emp24",
+    "pois4",
+    "pois12",
+    "gamma12",
+    "scaled",
+    "mix",
+    "residual",
+    "boost"
+  ],
+  "stage2": [
+    "boost_cal",
+    "boost_blend",
+    "level_cal",
+    "recent_cal"
+  ],
+  "primary_ratio": 3,
+  "ratios": [
+    1,
+    2,
+    3,
+    5,
+    9
+  ],
+  "alternative": "emp12",
+  "naive": "mean4",
+  "development": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "evaluation": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "development_primary_losses": {
+    "boost": 32778,
+    "boost_blend": 32611,
+    "boost_cal": 33383,
+    "emp12": 35737,
+    "emp24": 36536,
+    "emp4": 39597,
+    "gamma12": 34395,
+    "level_cal": 34244,
+    "mean4": 41021,
+    "mix": 33205,
+    "pois12": 34280,
+    "pois4": 35440,
+    "recent_cal": 35936,
+    "residual": 33774,
+    "scaled": 33348
+  },
+  "prediction": "60% boosted Poisson conditional mean and 40% product mean adjusted by recent portfolio volume; use the integer Poisson quantile at c/(1+c).",
+  "notes": "Only the first 40 periods were inspected for policy selection. The candidate formulas and the ratio set are fixed before W40 through W51 are scored. Strict and non-strict empirical coverage are both reported for count discreteness."
+}

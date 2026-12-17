@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Preserve the exact bytes of records fixed during development.
+docs/*lock.json -text !eol
+docs/depth_plan.md -text !eol
+retail_lab/peer.py -text !eol
+*.pdf binary
+*.png binary
+*.jpg binary

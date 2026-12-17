@@ -1,0 +1,33 @@
+{
+  "rows": 1649,
+  "without_discount_support": 83,
+  "regular_rows": 5691,
+  "regular_markdowns": 0,
+  "criterion": "Same item and flag pattern with a discount in the historical min/max range",
+  "bounded_stress": [
+    {
+      "change": -0.05,
+      "eligible": 334,
+      "affected": 334,
+      "mean_prediction": 9.849757188333495,
+      "rmse": 6.882952205660924,
+      "bias": -0.09559276109126717
+    },
+    {
+      "change": 0,
+      "eligible": 334,
+      "affected": 0,
+      "mean_prediction": 10.380498201913694,
+      "rmse": 6.38631534220989,
+      "bias": -0.04685998468981121
+    },
+    {
+      "change": 0.05,
+      "eligible": 334,
+      "affected": 334,
+      "mean_prediction": 11.123279328863378,
+      "rmse": 6.23491885006498,
+      "bias": 0.02134236946910776
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sha256": "c12a065d09e36785d08ac11b04f7e65be5023e996b9dd191100ca135590f2502",
+  "history": "H_po_9.0_1",
+  "conditional": "C_plain_3.0_11",
+  "primary": "mean_fold_rmse",
+  "confirmation": [
+    96,
+    108,
+    120
+  ],
+  "comparison_baselines": [
+    "H_backoff",
+    "H0",
+    "C4"
+  ],
+  "sensitivity": [
+    "C1_strong"
+  ],
+  "allow_horizon_wk": 12,
+  "max_week": 132
+}
