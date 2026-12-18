@@ -1,0 +1,318 @@
+{
+  "uk": {
+    "5000": {
+      "offsets_by_window": {
+        "initial": 0,
+        "development": 74215,
+        "evaluation": 0
+      },
+      "evaluation_gross": 2629859,
+      "evaluation_adjusted": 2629859,
+      "evaluation_fraction_removed": 0.0,
+      "policies": {
+        "frozen": {
+          "cost": 7347973,
+          "fill": 0.53708811,
+          "served": 1412466,
+          "holding": 2478401,
+          "zero_service": 739,
+          "original_served": 1412466,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "once": {
+          "cost": 6547465,
+          "fill": 0.614588843,
+          "served": 1616282,
+          "holding": 2493157,
+          "zero_service": 513,
+          "original_served": 1367358,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "rolling": {
+          "cost": 6028600,
+          "fill": 0.6383581781,
+          "served": 1678792,
+          "holding": 2224332,
+          "zero_service": 142,
+          "original_served": 1263033,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "protected": {
+          "cost": 6662632,
+          "fill": 0.6192902357,
+          "served": 1628646,
+          "holding": 2657780,
+          "zero_service": 166,
+          "original_served": 1412466,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        }
+      }
+    },
+    "1000": {
+      "offsets_by_window": {
+        "initial": 2352,
+        "development": 77329,
+        "evaluation": 1296
+      },
+      "evaluation_gross": 2629859,
+      "evaluation_adjusted": 2628563,
+      "evaluation_fraction_removed": 0.0004928021,
+      "policies": {
+        "frozen": {
+          "cost": 7343833,
+          "fill": 0.5373198208,
+          "served": 1412379,
+          "holding": 2479097,
+          "zero_service": 739,
+          "original_served": 1412379,
+          "delta_cost": -4140,
+          "delta_fill": 0.0002317107
+        },
+        "once": {
+          "cost": 6542689,
+          "fill": 0.6148789281,
+          "served": 1616248,
+          "holding": 2493429,
+          "zero_service": 513,
+          "original_served": 1367324,
+          "delta_cost": -4776,
+          "delta_fill": 0.0002900852
+        },
+        "rolling": {
+          "cost": 6023416,
+          "fill": 0.6386729175,
+          "served": 1678792,
+          "holding": 2224332,
+          "zero_service": 142,
+          "original_served": 1263033,
+          "delta_cost": -5184,
+          "delta_fill": 0.0003147393
+        },
+        "protected": {
+          "cost": 6658492,
+          "fill": 0.6195624758,
+          "served": 1628559,
+          "holding": 2658476,
+          "zero_service": 166,
+          "original_served": 1412379,
+          "delta_cost": -4140,
+          "delta_fill": 0.0002722401
+        }
+      }
+    },
+    "1": {
+      "offsets_by_window": {
+        "initial": 38835,
+        "development": 82664,
+        "evaluation": 20341
+      },
+      "evaluation_gross": 2629859,
+      "evaluation_adjusted": 2609518,
+      "evaluation_fraction_removed": 0.0077346352,
+      "policies": {
+        "frozen": {
+          "cost": 7312565,
+          "fill": 0.5403070605,
+          "served": 1409941,
+          "holding": 2514257,
+          "zero_service": 739,
+          "original_served": 1409941,
+          "delta_cost": -35408,
+          "delta_fill": 0.0032189505
+        },
+        "once": {
+          "cost": 6517446,
+          "fill": 0.618296559,
+          "served": 1613456,
+          "holding": 2533198,
+          "zero_service": 513,
+          "original_served": 1365173,
+          "delta_cost": -30019,
+          "delta_fill": 0.003707716
+        },
+        "rolling": {
+          "cost": 5981647,
+          "fill": 0.6427497339,
+          "served": 1677267,
+          "holding": 2252643,
+          "zero_service": 142,
+          "original_served": 1261803,
+          "delta_cost": -46953,
+          "delta_fill": 0.0043915557
+        },
+        "protected": {
+          "cost": 6628255,
+          "fill": 0.6231384493,
+          "served": 1626091,
+          "holding": 2694547,
+          "zero_service": 166,
+          "original_served": 1409941,
+          "delta_cost": -34377,
+          "delta_fill": 0.0038482136
+        }
+      }
+    }
+  },
+  "export": {
+    "5000": {
+      "offsets_by_window": {
+        "initial": 0,
+        "development": 0,
+        "evaluation": 0
+      },
+      "evaluation_gross": 542422,
+      "evaluation_adjusted": 542422,
+      "evaluation_fraction_removed": 0.0,
+      "policies": {
+        "frozen": {
+          "cost": 2096669,
+          "fill": 0.409708677,
+          "served": 222235,
+          "holding": 815921,
+          "zero_service": 991,
+          "original_served": 222235,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "once": {
+          "cost": 2069889,
+          "fill": 0.4752849258,
+          "served": 257805,
+          "holding": 931421,
+          "zero_service": 788,
+          "original_served": 218188,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "rolling": {
+          "cost": 1990035,
+          "fill": 0.5325134305,
+          "served": 288847,
+          "holding": 975735,
+          "zero_service": 442,
+          "original_served": 210461,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "protected": {
+          "cost": 2031681,
+          "fill": 0.524375855,
+          "served": 284433,
+          "holding": 999725,
+          "zero_service": 460,
+          "original_served": 222235,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        }
+      }
+    },
+    "1000": {
+      "offsets_by_window": {
+        "initial": 0,
+        "development": 0,
+        "evaluation": 0
+      },
+      "evaluation_gross": 542422,
+      "evaluation_adjusted": 542422,
+      "evaluation_fraction_removed": 0.0,
+      "policies": {
+        "frozen": {
+          "cost": 2096669,
+          "fill": 0.409708677,
+          "served": 222235,
+          "holding": 815921,
+          "zero_service": 991,
+          "original_served": 222235,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "once": {
+          "cost": 2069889,
+          "fill": 0.4752849258,
+          "served": 257805,
+          "holding": 931421,
+          "zero_service": 788,
+          "original_served": 218188,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "rolling": {
+          "cost": 1990035,
+          "fill": 0.5325134305,
+          "served": 288847,
+          "holding": 975735,
+          "zero_service": 442,
+          "original_served": 210461,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        },
+        "protected": {
+          "cost": 2031681,
+          "fill": 0.524375855,
+          "served": 284433,
+          "holding": 999725,
+          "zero_service": 460,
+          "original_served": 222235,
+          "delta_cost": 0,
+          "delta_fill": 0.0
+        }
+      }
+    },
+    "1": {
+      "offsets_by_window": {
+        "initial": 6233,
+        "development": 437,
+        "evaluation": 3199
+      },
+      "evaluation_gross": 542422,
+      "evaluation_adjusted": 539223,
+      "evaluation_fraction_removed": 0.0058976221,
+      "policies": {
+        "frozen": {
+          "cost": 2087610,
+          "fill": 0.4118722681,
+          "served": 222091,
+          "holding": 819082,
+          "zero_service": 990,
+          "original_served": 222091,
+          "delta_cost": -9059,
+          "delta_fill": 0.0021635911
+        },
+        "once": {
+          "cost": 2063011,
+          "fill": 0.4777522472,
+          "served": 257615,
+          "holding": 936579,
+          "zero_service": 787,
+          "original_served": 218051,
+          "delta_cost": -6878,
+          "delta_fill": 0.0024673215
+        },
+        "rolling": {
+          "cost": 1982544,
+          "fill": 0.5353406661,
+          "served": 288668,
+          "holding": 980324,
+          "zero_service": 441,
+          "original_served": 210355,
+          "delta_cost": -7491,
+          "delta_fill": 0.0028272356
+        },
+        "protected": {
+          "cost": 2023878,
+          "fill": 0.5271659406,
+          "served": 284260,
+          "holding": 1004026,
+          "zero_service": 459,
+          "original_served": 222091,
+          "delta_cost": -7803,
+          "delta_fill": 0.0027900857
+        }
+      }
+    }
+  }
+}

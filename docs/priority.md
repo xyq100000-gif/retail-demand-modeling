@@ -1,0 +1,7 @@
+# Protecting the original products
+
+This test follows the catalogue experiment. Admitting a rolling assortment helped pooled's full-range fill and cost in both markets at the original order limits. It took 149,433 units of service away from the first-year UK products and 11,774 away in other locations. Can we protect those products and still help new lines?
+
+Use one rule, with no fitted weights. Retain the same exogenous observations, penultimate last order, original limit and initial deliveries. Compute the original pooled policy separately on the fixed range. Give those requests first claim on capacity every week, including its original largest-remainder rationing. Fit the rolling pooled rule on all products seen by the decision date. Take only its requests on later additions and ration those against the **remaining** limit. Compare with frozen and rolling under the original limits alone. No feedback from the additions enters original-product forecasts.
+
+Verify both regional experiments by matching the frozen path for **each original item in each week** for orders, receipts, served units and end stock. If the check passes, the specified protection applies to this simulator by induction. It does not protect other service dimensions, leaves possible holding costs on new products, and assumes independent products and a common exogenous capacity. Report total cost, lost units, volume served by cohort, never-served product count and capacity left. No condition is imposed on the outcomes for new products.

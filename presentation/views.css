@@ -1,0 +1,138 @@
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.charge {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.charge b {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+.chips button {
+  font-size: 13px;
+  padding: 4px 9px;
+}
+.labeltext output {
+  display: inline-block;
+  margin-left: 8px;
+  font:
+    700 15px "Segoe UI",
+    sans-serif;
+  color: var(--accent);
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+  min-width: 180px;
+  margin: 10px 0 8px;
+  cursor: pointer;
+}
+input[type="search"] {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 190px;
+  max-width: 100%;
+}
+.rh {
+  margin-top: 16px;
+}
+.rowlabel {
+  font-size: 14px;
+  color: var(--soft);
+}
+.stat.bad b {
+  color: var(--bad);
+}
+.stat.good b {
+  color: var(--good);
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 18px;
+}
+.pills span {
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: var(--wash);
+  font-size: 13px;
+  color: var(--dark);
+}
+.meter {
+  margin: 14px 0 10px;
+  height: 13px;
+  background: var(--wash);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+.meter i {
+  height: 100%;
+  display: block;
+}
+blockquote {
+  margin: 16px 0 0;
+  padding: 6px 0 6px 15px;
+  border-left: 3px solid var(--alt);
+}
+.chips + .note {
+  margin-top: 15px;
+}
+.scrollbox {
+  max-height: 500px;
+  overflow: auto;
+}
+.scrollbox .scroller {
+  overflow: visible;
+}
+.scrollbox th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+@media (max-width: 860px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .stat b {
+    font-size: 23px;
+  }
+}
+@media (max-width: 540px) {
+  .stat b {
+    font-size: 21px;
+  }
+  .charge b {
+    font-size: 19px;
+  }
+  .charge {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  nav button {
+    min-width: 0;
+    font-size: 12px;
+  }
+}

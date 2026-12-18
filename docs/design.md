@@ -1,0 +1,24 @@
+# Decisions made before the final replay
+
+This is an internal, retrospective design record, with no external registration. The earlier one-period study already used all weeks of the 811-product panel. This extension adds a second retailer and multi-period inventory. Source checks included full-archive totals and product counts. Development and selection use the prefixes below. None of the new UK evaluation scores enters the selection step.
+
+## Information and time
+
+* In the UK panel, form the catalogue from all products observed in the first 52 calendar weeks. Keep every one, including products that stop selling. The design cannot assess launches with no first-year record. Drop the two whole weeks with no source transactions (W3, W55) from the operating clock. Use the first year (51 operating weeks) as history, calendar W52–77 for development (25 operating weeks), and W78–103 for scoring (26 weeks). Retain the empty weeks as recorded zeroes in a sensitivity run. Do not fill them with later sales.
+* The separate 811-product panel has no calendar dates. Use W0–27 for history, W28–39 for development and W40–51 for evaluation. Transfer the UK policy choice without retuning. Its earlier study remains a historical reference. The new costs have different meanings.
+* Fix groups from the opening history. A slow item sold in at most 25% of the initial calendar weeks, a regular item in at least 75%. The remaining items form a middle group. Compute group service as units filled divided by units requested over the window. Include active items that received no service in an item-level diagnostic. A zero-demand denominator has no fill rate.
+* Gross positive recorded purchases are the external request path. Even after a simulated stockout the base case observes the complete recorded path up to the last finished week. This is an assumption about information, not an estimate of unobserved demand. A separate test feeds back only each policy's fulfilled quantities, keeping the historical capacity schedule fixed.
+
+## Inventory clock
+
+At the start of week t, receive prior deliveries. Observe stock, committed orders and purchases through t−1. Order at most the floor of the preceding four weeks' mean network volume, with identical space per unit. An order at t arrives before demand at t+L. At L=0 it arrives after the decision in the same week. Requests draw down available stock and unmet units leave. Remaining stock carries forward.
+
+All policies get the same initial availability. For each of the first L weeks the committed receipt for each item equals its preceding eight-week mean rounded to the nearest integer, ties to even. At L=0 start empty. Development and evaluation start at their own cutoffs using this rule. Initial stock is neither observed stock nor a state obtained by optimising the test. The final L weeks cannot generate orders arriving in the window. Charge all ending inventory, including in the last week. Base cost is one unit per item held at each week end plus four units per lost sale. There is no purchase price, write-off or salvage receipt. Costs, capacities, delivery lags and service targets are scenarios.
+
+## What will be compared
+
+The primary setting uses L=1, loss ratio 4 and normal capacity. Compare order-up-to rules with a shared proportional rationing algorithm and a direct empirical controller that prices shortages at the next delivery. In the latter, historical windows of L+1 weeks generate paths, with no backorders. Include 12- and 24-path variants. Add projected group service constraints at 40%, 55%, 70% and 85% to the 24-path method. Report their feasibility separately from realised service.
+
+Rank all eligible policies on total UK development cost. Break ties lexically. Retain a second, service-oriented choice using the lowest cost with at least 50% realised slow-group development fill. If none qualifies, maximise that fill then minimise cost. This is a hypothetical decision criterion. Neither rule can guarantee a future service level. Retain every test result, including a simpler winner or a failure of the service goal. Compare to a rolling four-week mean, a 12-path empirical quantile, and the best simple development comparator.
+
+Inspect capacity at 85% and 115%, delivery lags 0 and 2, loss ratios 2 and 8, clipped history at the 99.5th percentile of positive initial entries without clipping scores, censored feedback, and the UK calendar convention. The initial catalogue and groups stay fixed. Include a perfect-foresight lower bound under the same shared capacity and starting state. It is unattainable without knowing future requests. Report paired weekly differences, drop-one-week score sensitivity and short contiguous block summaries, with no independent-week or generalisation claim. Record any further interventions separately.
